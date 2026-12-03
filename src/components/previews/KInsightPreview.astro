@@ -1,0 +1,65 @@
+---
+import Icon from '../ui/Icon.astro';
+// Illustrative sensor series (synthetic values for the demo chart)
+const series = [22.8, 23.1, 23.0, 23.4, 23.9, 24.3, 24.1, 24.6, 24.9, 24.7, 24.4, 24.6, 24.8, 24.5, 24.6];
+const w = 260;
+const h = 64;
+const min = 22.4;
+const max = 25.4;
+const pts = series.map((v, i) => [(i / (series.length - 1)) * w, h - ((v - min) / (max - min)) * h]);
+const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+const area = `${line} L${w} ${h} L0 ${h} Z`;
+const last = pts[pts.length - 1];
+---
+
+<div class="ki w-full rounded-[14px] bg-canvas p-4" data-ki>
+  <div class="flex items-center justify-between">
+    <span class="inline-flex items-center gap-2 text-[12px] font-semibold text-ink">
+      <span class="inline-grid h-6 w-6 place-items-center rounded-full bg-ink text-white"><Icon name="sensor" size={13} stroke={1.75} /></span>
+      Building A · Floor 3
+    </span>
+    <span class="demo-tag">Illustrative</span>
+  </div>
+
+  <div class="mt-3 grid grid-cols-3 gap-2">
+    <div class="rounded-[10px] bg-white p-2.5">
+      <p class="flex items-center gap-1 text-[10.5px] font-semibold text-ink-2"><Icon name="thermo" size={12} /> Temp</p>
+      <p class="tnum mt-0.5 text-[17px] font-semibold tracking-[-0.03em]"><span data-ki-count="24.6" data-decimals="1">24.6</span><span class="text-[11px] font-medium text-ink-3"> °C</span></p>
+    </div>
+    <div class="rounded-[10px] bg-white p-2.5">
+      <p class="flex items-center gap-1 text-[10.5px] font-semibold text-ink-2"><Icon name="drop" size={12} /> Humidity</p>
+      <p class="tnum mt-0.5 text-[17px] font-semibold tracking-[-0.03em]"><span data-ki-count="58" data-decimals="0">58</span><span class="text-[11px] font-medium text-ink-3"> %</span></p>
+    </div>
+    <div class="rounded-[10px] bg-white p-2.5">
+      <p class="flex items-center gap-1 text-[10.5px] font-semibold text-ink-2"><Icon name="bolt" size={12} /> Power</p>
+      <p class="tnum mt-0.5 text-[17px] font-semibold tracking-[-0.03em]"><span data-ki-count="12.4" data-decimals="1">12.4</span><span class="text-[11px] font-medium text-ink-3"> kW</span></p>
+    </div>
+  </div>
+
+  <div class="mt-2 rounded-[10px] bg-white p-2.5">
+    <div class="flex items-center justify-between text-[10.5px] font-semibold text-ink-2">
+      <span>Temperature · last 60 min</span>
+      <span class="inline-flex items-center gap-1 text-ink"><Icon name="check" size={12} stroke={2} class="text-primary" /> Normal</span>
+    </div>
+    <svg viewBox={`0 0 ${w} ${h + 4}`} class="mt-1.5 h-[64px] w-full overflow-visible" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ki-fill" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#2459CF" stop-opacity="0.18"></stop>
+          <stop offset="1" stop-color="#2459CF" stop-opacity="0"></stop>
+        </linearGradient>
+      </defs>
+      {[0.25, 0.5, 0.75].map((f) => <line x1="0" x2={w} y1={h * f} y2={h * f} stroke="#E2E6EC" stroke-width="1" vector-effect="non-scaling-stroke" />)}
+      <path d={area} fill="url(#ki-fill)" data-ki-area></path>
+      <path d={line} fill="none" stroke="#2459CF" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" data-ki-line></path>
+      <circle cx={last[0]} cy={last[1]} r="3" fill="#2459CF" data-ki-dot></circle>
+    </svg>
+  </div>
+
+  <div class="mt-2 flex items-center justify-between rounded-[10px] bg-white px-2.5 py-2">
+    <span class="flex items-center gap-1.5 text-[11.5px] font-semibold"><Icon name="wind" size={13} class="text-ink-2" /> HVAC Zone B</span>
+    <span class="flex items-center gap-2 text-[11px] font-semibold text-ink-2">
+      On
+      <span class="relative inline-block h-[18px] w-8 rounded-full bg-primary" aria-hidden="true"><span class="absolute top-[2px] right-[2px] h-[14px] w-[14px] rounded-full bg-white"></span></span>
+    </span>
+  </div>
+</div>

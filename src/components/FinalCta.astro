@@ -1,0 +1,49 @@
+---
+import Icon from './ui/Icon.astro';
+import { site } from '../data/site';
+---
+
+<section id="contact" class="bg-canvas pb-4" aria-labelledby="cta-title">
+  <div class="shell">
+    <div class="cta on-night relative isolate overflow-hidden rounded-[var(--radius-hero)] bg-night px-6 py-20 text-center sm:px-12 lg:py-[120px]" data-reveal>
+      <div class="cta-light pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+      <svg class="cta-rings pointer-events-none absolute left-1/2 -bottom-[58%] -z-10 w-[min(1100px,140%)] -translate-x-1/2" viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+        <circle cx="500" cy="500" r="490" stroke="rgb(143 176 242 / 0.10)"></circle>
+        <circle cx="500" cy="500" r="400" stroke="rgb(143 176 242 / 0.14)"></circle>
+        <circle cx="500" cy="500" r="310" stroke="rgb(143 176 242 / 0.18)"></circle>
+        <circle cx="500" cy="500" r="220" stroke="rgb(143 176 242 / 0.24)"></circle>
+        <circle cx="500" cy="500" r="490" stroke="rgb(143 176 242 / 0.5)" stroke-dasharray="2 14" class="cta-tick"></circle>
+      </svg>
+
+      <h2 id="cta-title" class="t-h2 mx-auto text-white !text-[clamp(2.25rem,1.4rem+2.6vw,3.75rem)] !leading-[1.08]">
+        Let's Build a More<br class="hidden sm:block" /> Intelligent Future.
+      </h2>
+      <p class="mx-auto mt-5 max-w-[44ch] text-[17px] text-night-ink-2">
+        Discover how AI and IoT can transform your business operations.
+      </p>
+      <div class="mt-10 flex justify-center">
+        <a href={site.contactHref} class="btn btn-light pr-2">
+          Talk to Our Team
+          <span class="btn-orb"><Icon name="arrow-up-right" size={16} stroke={1.75} /></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-light {
+    background:
+      radial-gradient(50% 60% at 50% 115%, rgb(36 89 207 / 0.55), transparent 70%),
+      radial-gradient(30% 35% at 50% 105%, rgb(143 176 242 / 0.35), transparent 70%);
+  }
+  .cta-tick {
+    transform-origin: 500px 500px;
+    animation: spin 90s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+import Icon from './ui/Icon.astro';
+// Add approved partner logos per category as monochrome SVGs:
+// { src: '/partners/name.svg', name: 'Partner name' }
+type Logo = { src: string; name: string };
+const categories: { name: string; icon: string; logos: Logo[] }[] = [
+  { name: 'Technology & AI', icon: 'spark', logos: [] },
+  { name: 'Hardware & IoT', icon: 'sensor', logos: [] },
+  { name: 'Cloud Infrastructure', icon: 'layers', logos: [] },
+  { name: 'Software & Platforms', icon: 'puzzle', logos: [] },
+  { name: 'System Integration', icon: 'link', logos: [] },
+];
+const SLOTS = 2;
+---
+
+<section id="partnerships" class="bg-canvas py-24 lg:py-[120px]" aria-labelledby="partner-title">
+  <div class="shell">
+    <div class="grid-12 items-end gap-y-6">
+      <h2 id="partner-title" class="t-h2 col-span-12 lg:col-span-8" data-reveal>
+        Building Strong Partnerships.<br />Creating Greater Possibilities.
+      </h2>
+      <div class="col-span-12 lg:col-span-3 lg:col-start-10 lg:justify-self-end" data-reveal>
+        <a href="#contact" class="btn btn-ghost !bg-white pr-2">
+          Become a partner
+          <span class="btn-orb !bg-primary text-white"><Icon name="arrow-up-right" size={16} stroke={1.75} /></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 overflow-hidden rounded-[var(--radius-card)] bg-white sm:grid-cols-2 lg:grid-cols-5" data-reveal>
+      {
+        categories.map((c, i) => (
+          <div class:list={['partner-col flex flex-col p-6 lg:p-7', i > 0 && 'border-t border-line sm:border-t-0', i % 2 === 1 && 'sm:border-l', i >= 2 && 'sm:border-t lg:border-t-0', i > 0 && 'lg:border-l', 'border-line']}>
+            <div class="flex items-center gap-2.5">
+              <span class="inline-grid h-9 w-9 place-items-center rounded-full bg-soft-2 text-primary">
+                <Icon name={c.icon} size={17} />
+              </span>
+              <h3 class="text-[15px] leading-tight font-semibold tracking-[-0.015em]">{c.name}</h3>
+            </div>
+            <ul class="mt-6 grid flex-1 grid-cols-2 gap-2.5 lg:flex lg:flex-col" aria-label={`${c.name} partners`}>
+              {c.logos.map((l) => (
+                <li class="grid h-[72px] place-items-center rounded-xl bg-canvas px-5">
+                  <img src={l.src} alt={l.name} class="max-h-8 w-auto grayscale" loading="lazy" />
+                </li>
+              ))}
+              {Array.from({ length: Math.max(0, SLOTS - c.logos.length) }).map(() => (
+                <li class="logo-slot grid h-[72px] place-items-center rounded-xl text-[11.5px] font-medium text-ink-3">Partner logo</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-4 text-[13px] text-ink-3" data-reveal>Logo areas are reserved for approved partners and shown in monochrome.</p>
+  </div>
+</section>
+
+<style>
+  .logo-slot {
+    background: var(--color-canvas);
+    outline: 1px dashed #c3cbd6;
+    outline-offset: -1px;
+  }
+</style>

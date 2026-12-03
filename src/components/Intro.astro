@@ -1,0 +1,38 @@
+---
+import Icon from './ui/Icon.astro';
+---
+
+<section id="about" class="bg-white" aria-labelledby="intro-title">
+  <div class="shell grid-12 gap-y-10 py-24 lg:py-[136px]">
+    <div class="col-span-12 lg:col-span-6">
+      <h2 id="intro-title" class="t-h2 max-w-[15ch]" data-reveal>
+        Intelligence for a <span class="text-primary">More Connected</span> World.
+      </h2>
+      <a href="#solutions" class="link-arrow mt-8" data-reveal>
+        <span class="la-text">Discover KEKAMA</span>
+        <span class="la-icon"><Icon name="arrow-right" size={14} stroke={1.75} /></span>
+      </a>
+    </div>
+
+    <div class="col-span-12 lg:col-span-5 lg:col-start-8 lg:pt-[92px]">
+      <p class="t-lead text-ink" data-reveal>
+        KEKAMA is a technology company specializing in Artificial Intelligence and Internet of Things, delivering
+        intelligent solutions that help businesses improve operational efficiency, enhance security, and accelerate
+        digital transformation.
+      </p>
+
+      <dl class="mt-12 grid grid-cols-2 border-t border-line" data-reveal>
+        <div class="border-r border-line pt-5 pr-6">
+          <dt class="t-label text-ink-3">Established</dt>
+          <dd class="tnum mt-1 text-[30px] font-medium tracking-[-0.04em]">2021</dd>
+        </div>
+        <div class="pt-5 pl-6">
+          <dt class="t-label text-ink-3">Focus</dt>
+          <dd class="mt-1.5 text-[15px] leading-snug font-medium tracking-[-0.01em]">
+            Artificial Intelligence<br />&amp; Internet of Things
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

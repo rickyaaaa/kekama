@@ -1,0 +1,153 @@
+---
+import Logo from './ui/Logo.astro';
+import Icon from './ui/Icon.astro';
+
+const links = [
+  { label: 'Home', href: '#top', current: true },
+  { label: 'Solutions', href: '#solutions' },
+  { label: 'About Us', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Partnerships', href: '#partnerships' },
+];
+---
+
+<header id="site-header" class="sticky top-0 z-50 bg-white/95 transition-[box-shadow] duration-300 data-[scrolled=true]:shadow-[0_1px_0_#E2E6EC]">
+  <nav class="mx-auto flex h-[76px] w-full max-w-[2560px] items-center justify-between px-5 md:px-8 lg:px-[calc(clamp(12px,1.6vw,40px)+24px)]" aria-label="Primary">
+    <a href="#top" class="-m-2 rounded-lg p-2" aria-label="KEKAMA home">
+      <Logo />
+    </a>
+
+    <ul class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              aria-current={l.current ? 'page' : undefined}
+              class="nav-link relative inline-flex h-11 items-center rounded-full px-4 text-[14.5px] font-medium tracking-[-0.01em] text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <a href="#contact" class="btn btn-dark btn-sm hidden sm:inline-flex">
+        Contact Us
+        <span class="btn-orb"><Icon name="arrow-up-right" size={16} stroke={1.75} /></span>
+      </a>
+      <button
+        type="button"
+        class="inline-grid h-11 w-11 place-items-center rounded-full text-ink shadow-[inset_0_0_0_1px_#E2E6EC] lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
+        <span class="sr-only">Open menu</span>
+        <Icon name="menu" size={20} />
+      </button>
+    </div>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    class="fixed inset-0 z-[60] hidden flex-col bg-white lg:hidden data-[open=true]:flex"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+  >
+    <div class="shell flex h-[76px] items-center justify-between">
+      <Logo />
+      <button
+        type="button"
+        class="inline-grid h-11 w-11 place-items-center rounded-full shadow-[inset_0_0_0_1px_#E2E6EC]"
+        data-menu-close
+      >
+        <span class="sr-only">Close menu</span>
+        <Icon name="close" size={20} />
+      </button>
+    </div>
+    <ul class="shell mt-6 flex flex-col">
+      {
+        links.map((l) => (
+          <li class="border-b border-line">
+            <a href={l.href} class="flex min-h-[64px] items-center justify-between text-[28px] font-medium tracking-[-0.035em]" data-menu-link>
+              {l.label}
+              <Icon name="arrow-right" size={20} class="text-ink-3" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="shell mt-auto pb-8">
+      <a href="#contact" class="btn btn-primary w-full" data-menu-link>
+        Contact Us <Icon name="arrow-up-right" size={18} stroke={1.75} />
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]')!;
+
+  const onScroll = () => header.setAttribute('data-scrolled', String(window.scrollY > 8));
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    menu.setAttribute('data-open', String(open));
+    toggle.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) closeBtn.focus();
+    else toggle.focus();
+  };
+  toggle.addEventListener('click', () => setOpen(true));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.getAttribute('data-open') === 'true') setOpen(false);
+  });
+
+  // Active link follows the section in view
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link'));
+  const targets = navLinks
+    .map((a) => document.querySelector(a.getAttribute('href')!))
+    .filter(Boolean) as Element[];
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const id = '#' + en.target.id;
+        navLinks.forEach((a) => {
+          if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  targets.forEach((t) => io.observe(t));
+</script>
+
+<style>
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .nav-link[aria-current='page']::after {
+    transform: translateX(-50%) scale(1);
+  }
+</style>

@@ -1,0 +1,204 @@
+---
+import Icon from './ui/Icon.astro';
+const industries = [
+  {
+    key: 'buildings',
+    title: 'Smart Buildings',
+    icon: 'building',
+    img: '/images/smart-buildings.webp',
+    alt: 'Glass office building illuminated at night',
+    pos: '50% 40%',
+    body: 'Occupancy awareness, environmental sensing and energy control across floors and facilities.',
+    tags: ['Occupancy sensing', 'Climate control'],
+    products: 'KInsight · KVision',
+  },
+  {
+    key: 'industrial',
+    title: 'Industrial Operations',
+    icon: 'factory',
+    img: '/images/industrial-ops.webp',
+    alt: 'Forklift in a tall warehouse aisle lined with stocked shelving',
+    pos: '50% 60%',
+    body: 'Safety compliance, equipment status and activity monitoring on the plant and warehouse floor.',
+    tags: ['PPE compliance', 'Equipment monitoring'],
+    products: 'KVision · KInsight',
+  },
+  {
+    key: 'security',
+    title: 'Security & Surveillance',
+    icon: 'camera',
+    img: '/images/security.webp',
+    alt: 'Two security cameras mounted on the corner of a building',
+    pos: '45% 50%',
+    body: 'Camera networks that flag unusual activity and let teams ask what happened, instead of scrubbing footage.',
+    tags: ['Intrusion alerts', 'Event search'],
+    products: 'KVision · KChat',
+  },
+  {
+    key: 'retail',
+    title: 'Retail Analytics',
+    icon: 'cart',
+    img: '/images/retail.webp',
+    alt: 'Multi-level shopping mall interior with escalators',
+    pos: '78% 50%',
+    body: 'Understand visitor flow, dwell areas and queues to plan staffing and store layout.',
+    tags: ['Footfall patterns', 'Queue awareness'],
+    products: 'KVision',
+  },
+  {
+    key: 'energy',
+    title: 'Energy Management',
+    icon: 'bolt',
+    img: '/images/energy.webp',
+    alt: 'Electrical insulators on a power transformer against a blue sky',
+    pos: '50% 50%',
+    body: 'Monitor consumption across equipment and sites, and switch loads remotely when it matters.',
+    tags: ['Consumption monitoring', 'Remote switching'],
+    products: 'KInsight',
+  },
+];
+---
+
+<section class="bg-white py-24 lg:py-[120px]" aria-labelledby="ind-title">
+  <div class="shell">
+    <div class="grid-12 items-end gap-y-6">
+      <div class="col-span-12 lg:col-span-7">
+        <h2 id="ind-title" class="t-h2" data-reveal>Intelligence Across Industries.</h2>
+      </div>
+      <p class="col-span-12 max-w-[44ch] text-ink-2 lg:col-span-4 lg:col-start-9" data-reveal>
+        Where KEKAMA's technology can be applied. These are solution applications, not a list of completed projects.
+      </p>
+    </div>
+
+    <ul class="ind mt-14 flex flex-col gap-3 lg:h-[580px] lg:flex-row" data-ind data-reveal>
+      {
+        industries.map((it, i) => (
+          <li class="ind-panel group relative overflow-hidden rounded-[var(--radius-card)] bg-night" data-active={i === 0 ? 'true' : 'false'} data-ind-panel>
+            <img src={it.img} alt={it.alt} class="ind-img absolute inset-0 h-full w-full object-cover" style={`object-position:${it.pos}`} loading="lazy" decoding="async" />
+            <div class="ind-shade absolute inset-0" />
+            <span class="ind-bracket bracket inset-5" style="--bc:rgb(255 255 255 / 0.85);--bl:18px" aria-hidden="true" />
+
+            <button type="button" class="ind-trigger absolute inset-0 z-10 text-left" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`ind-${it.key}`}>
+              <span class="sr-only">Show {it.title}</span>
+            </button>
+
+            <div class="pointer-events-none relative z-20 flex h-full flex-col justify-between p-6 text-white lg:p-7">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/14 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)]">
+                  <Icon name={it.icon} size={20} />
+                </span>
+                <span class="ind-products text-[12px] font-semibold text-white/85">{it.products}</span>
+              </div>
+
+              <div>
+                <h3 class="ind-title text-[24px] leading-[1.1] font-medium tracking-[-0.035em] lg:text-[28px]">{it.title}</h3>
+                <div id={`ind-${it.key}`} class="ind-body">
+                  <div class="overflow-hidden">
+                    <p class="mt-3 max-w-[38ch] text-[15px] text-white/85">{it.body}</p>
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                      {it.tags.map((t) => (
+                        <li class="inline-flex h-7 items-center gap-1.5 rounded-full bg-white/14 px-3 text-[12px] font-semibold shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)]">
+                          <span class="h-1.5 w-1.5 rounded-full bg-[#8fb0f2]" />
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ind]').forEach((list) => {
+    const panels = Array.from(list.querySelectorAll<HTMLElement>('[data-ind-panel]'));
+    const activate = (p: HTMLElement) => {
+      panels.forEach((q) => {
+        const on = q === p;
+        q.dataset.active = String(on);
+        q.querySelector('.ind-trigger')?.setAttribute('aria-expanded', String(on));
+      });
+    };
+    panels.forEach((p) => {
+      const trigger = p.querySelector<HTMLButtonElement>('.ind-trigger')!;
+      p.addEventListener('pointerenter', (e) => {
+        if ((e as PointerEvent).pointerType === 'mouse') activate(p);
+      });
+      trigger.addEventListener('focus', () => activate(p));
+      trigger.addEventListener('click', () => activate(p));
+    });
+  });
+</script>
+
+<style>
+  .ind-panel {
+    min-height: 380px;
+  }
+  .ind-img {
+    transition: transform 1.2s var(--ease-out-expo), filter 0.8s var(--ease-out-quart);
+    transform: scale(1.04);
+  }
+  .ind-shade {
+    background: linear-gradient(180deg, rgb(16 19 24 / 0.45) 0%, rgb(16 19 24 / 0.05) 35%, rgb(16 19 24 / 0.25) 60%, rgb(16 19 24 / 0.82) 100%);
+  }
+  .ind-bracket {
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.6s var(--ease-out-quart), transform 0.8s var(--ease-out-expo);
+  }
+  .ind-trigger:focus-visible {
+    outline-offset: -4px;
+    outline-color: #fff;
+    border-radius: var(--radius-card);
+  }
+  @media (min-width: 1024px) {
+    .ind-panel {
+      min-height: 0;
+      flex: 1 1 0;
+      transition: flex-grow 0.9s var(--ease-out-expo);
+    }
+    .ind-panel[data-active='true'] {
+      flex-grow: 3.4;
+    }
+    .ind-panel[data-active='false'] .ind-img {
+      filter: saturate(0.4) brightness(0.8);
+    }
+    .ind-panel[data-active='true'] .ind-img {
+      transform: scale(1);
+    }
+    .ind-panel[data-active='true'] .ind-bracket {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .ind-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.7s var(--ease-out-expo), opacity 0.4s var(--ease-out-quart);
+    }
+    .ind-panel[data-active='true'] .ind-body {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition-delay: 0.15s;
+    }
+    .ind-products {
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .ind-panel[data-active='true'] .ind-products {
+      opacity: 1;
+    }
+    .ind-panel[data-active='false'] .ind-title {
+      font-size: 20px;
+      max-width: 9ch;
+    }
+    .ind-body p {
+      min-width: 340px;
+    }
+  }
+</style>

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T20:00:00Z",
+  "title": "Design System: KEKAMA",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Optical Blue", "canonical": "#2459CF", "tonalRamp": ["#0d1f4a", "#14306f", "#1a46ad", "#2459cf", "#5b86e6", "#8fb0f2", "#c4d6f8", "#edf3fd"] },
+      "signal-sky": { "role": "primary", "displayName": "Signal Sky", "canonical": "#8FB0F2" },
+      "event-amber": { "role": "secondary", "displayName": "Event Amber", "canonical": "#F5A623", "tonalRamp": ["#4a2f05", "#7a4e08", "#b2730c", "#f5a623", "#f8bd5a", "#fad08a", "#fce3ba", "#fef4e3"] },
+      "canvas": { "role": "neutral", "displayName": "Cool Canvas", "canonical": "#F7F8FA" },
+      "soft-blue": { "role": "neutral", "displayName": "Mist Blue", "canonical": "#DCE8FA" },
+      "ink": { "role": "neutral", "displayName": "Graphite Ink", "canonical": "#101318", "tonalRamp": ["#101318", "#1f2530", "#2a313d", "#525b69", "#6b7480", "#a3acba", "#e2e6ec", "#f7f8fa"] },
+      "night": { "role": "neutral", "displayName": "Midnight", "canonical": "#101318" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings, two balanced lines." },
+      "title": { "displayName": "Title", "purpose": "Product names, card and list item titles." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs, 44-52ch measure." },
+      "label": { "displayName": "Label", "purpose": "Sentence-case meta labels and captions." },
+      "readout": { "displayName": "Readout", "purpose": "Tabular numerals in product demos." }
+    },
+    "shadows": [
+      { "name": "primary-lift", "value": "0 1px 2px rgb(16 19 24 / 0.12), 0 6px 16px -6px rgb(36 89 207 / 0.55)", "purpose": "Primary button only." },
+      { "name": "card-hover", "value": "0 24px 48px -28px rgb(16 19 24 / 0.35)", "purpose": "Bento cards on hover with a 4px rise." },
+      { "name": "floating-panel", "value": "0 1px 2px rgb(16 19 24 / 0.06), 0 12px 32px -16px rgb(36 89 207 / 0.35)", "purpose": "White demo panel on a tonal card." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Reveals, card hover, gallery expansion." },
+      { "name": "ease-out-quart", "value": "cubic-bezier(0.25, 1, 0.5, 1)", "purpose": "Colour and opacity state transitions." },
+      { "name": "reveal", "value": "y 28px → 0, opacity 0 → 1, 1.2s expo.out, 0.09s stagger", "purpose": "Scroll-triggered section reveals (GSAP), skipped under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action with arrow orb.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Explore Solutions<span class=\"ds-orb\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7M8.5 7H17v8.5\"/></svg></span></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 8px 0 22px;border-radius:999px;background:#2459CF;color:#fff;font:600 15px/1 'Manrope Variable',Manrope,sans-serif;letter-spacing:-0.01em;text-decoration:none;box-shadow:0 1px 2px rgb(16 19 24/.12),0 6px 16px -6px rgb(36 89 207/.55);transition:background-color .35s cubic-bezier(.25,1,.5,1)}.ds-btn-primary:hover{background:#1A46AD}.ds-btn-primary:focus-visible{outline:2px solid #2459CF;outline-offset:3px}.ds-orb{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:999px;background:rgb(255 255 255/.14)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on light or tinted grounds.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Get in Touch</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:rgb(255 255 255/.72);color:#101318;font:600 15px/1 'Manrope Variable',Manrope,sans-serif;text-decoration:none;box-shadow:inset 0 0 0 1px rgb(16 19 24/.1);transition:all .35s}.ds-btn-ghost:hover{background:#fff;box-shadow:inset 0 0 0 1px rgb(16 19 24/.22)}.ds-btn-ghost:focus-visible{outline:2px solid #2459CF;outline-offset:3px}"
+    },
+    {
+      "name": "Capability Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Descriptive capability tag with blue icon.",
+      "html": "<span class=\"ds-chip\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"12\" cy=\"7.5\" r=\"3.5\"/><path d=\"M5 20c.8-3.9 3.6-6 7-6s6.2 2.1 7 6\"/></svg>People Detection</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;background:rgb(16 19 24/.05);color:#101318;font:500 13px/1 'Manrope Variable',Manrope,sans-serif}.ds-chip svg{color:#2459CF}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "White bar, centred links, active dot.",
+      "html": "<nav class=\"ds-nav\"><b>KEKAMA</b><a aria-current=\"page\" href=\"#\">Home</a><a href=\"#\">Solutions</a><a href=\"#\">About Us</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:8px;height:76px;padding:0 24px;background:#fff;font-family:'Manrope Variable',Manrope,sans-serif}.ds-nav b{margin-right:auto;font-weight:650;letter-spacing:-0.03em}.ds-nav a{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 16px;color:#525B69;font-size:14.5px;font-weight:500;text-decoration:none}.ds-nav a:hover,.ds-nav a[aria-current]{color:#101318}.ds-nav a[aria-current]::after{content:'';position:absolute;left:50%;bottom:8px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#2459CF}"
+    },
+    {
+      "name": "Detection Bracket",
+      "kind": "custom",
+      "description": "Viewfinder corner frame with ID + tag label, the signature atom.",
+      "html": "<div class=\"ds-det\"><span class=\"ds-det-label\"><b>Person 01</b><i>Tracking</i></span></div>",
+      "css": ".ds-det{position:relative;width:90px;height:160px;margin-top:24px;background:linear-gradient(#2459CF,#2459CF) top left/12px 1.5px no-repeat,linear-gradient(#2459CF,#2459CF) top left/1.5px 12px no-repeat,linear-gradient(#2459CF,#2459CF) top right/12px 1.5px no-repeat,linear-gradient(#2459CF,#2459CF) top right/1.5px 12px no-repeat,linear-gradient(#2459CF,#2459CF) bottom left/12px 1.5px no-repeat,linear-gradient(#2459CF,#2459CF) bottom left/1.5px 12px no-repeat,linear-gradient(#2459CF,#2459CF) bottom right/12px 1.5px no-repeat,linear-gradient(#2459CF,#2459CF) bottom right/1.5px 12px no-repeat}.ds-det-label{position:absolute;top:-22px;left:0;display:inline-flex;gap:1px;font:650 10.5px/18px 'Manrope Variable',Manrope,sans-serif;white-space:nowrap}.ds-det-label b{background:#101318;color:#fff;padding:0 6px;border-radius:4px 0 0 4px}.ds-det-label i{font-style:normal;background:#2459CF;color:#fff;padding:0 6px;border-radius:0 4px 4px 0}"
+    },
+    {
+      "name": "Demo Tag",
+      "kind": "chip",
+      "description": "Mandatory marker on every simulated interface.",
+      "html": "<span class=\"ds-demo\">Illustrative interface</span>",
+      "css": ".ds-demo{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:rgb(255 255 255/.9);color:#525B69;font:600 11px/1 'Manrope Variable',Manrope,sans-serif;letter-spacing:.02em;box-shadow:0 0 0 1px rgb(16 19 24/.06)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Optical Instrument",
+    "overview": "KEKAMA's system behaves like a precision optical instrument laid on a clean editorial desk: a calm, light canvas, and wherever the product appears, it is seen through a lens, framed, measured and annotated. Density is low and deliberate; depth comes from imagery and tonal contrast, not from shadows, glass or gradients.",
+    "keyCharacteristics": [
+      "Light editorial canvas with occasional midnight chapters.",
+      "One saturated blue for action and detection; amber reserved for flagged events.",
+      "Viewfinder corner brackets as the recurring signature atom.",
+      "Pill controls, 20px cards, 24px feature containers.",
+      "Every product UI is a labeled illustrative demonstration."
+    ],
+    "rules": [
+      { "name": "The Amber Means Attention Rule", "body": "Amber never decorates. It appears only where something needs a human's review, and never without an icon and words.", "section": "colors" },
+      { "name": "The One Blue Rule", "body": "Optical Blue is the only saturated hue in the UI chrome. Photography may carry other colours; components do not.", "section": "colors" },
+      { "name": "The Sentence Case Rule", "body": "No uppercase tracking-heavy labels. Labels stay sentence case at 12px.", "section": "typography" },
+      { "name": "The Tabular Data Rule", "body": "Any number that updates or aligns uses tabular numerals.", "section": "typography" },
+      { "name": "The Flat-At-Rest Rule", "body": "Surfaces carry no shadow at rest; elevation is either a hairline or a tonal step, never both plus a shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do frame product imagery and demos with viewfinder brackets and real annotations.",
+      "Do label every simulated interface as illustrative.",
+      "Do alternate light and midnight chapters to pace long pages.",
+      "Do use exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) from visible defaults; respect prefers-reduced-motion.",
+      "Do leave honest, designed placeholders where real content is pending."
+    ],
+    "donts": [
+      "Don't invent metrics, customer or partner logos, testimonials or contact details.",
+      "Don't use gradient text, decorative glassmorphism or stock \"handshake\" imagery.",
+      "Don't use amber for anything that is not a flagged event.",
+      "Don't add uppercase tracked kickers above headings; the brief's three section labels are the only labels.",
+      "Don't box every feature in a card; use hairline-divided lists for feature sets."
+    ]
+  }
+}

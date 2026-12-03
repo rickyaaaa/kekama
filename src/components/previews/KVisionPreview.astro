@@ -1,0 +1,126 @@
+---
+// Illustrative computer-vision overlay on a stock warehouse photograph.
+// Box coordinates are percentages of the 3:2 source image; the stage keeps
+// that ratio and covers the frame, so overlays stay locked to the people.
+const boxes = [
+  { l: 34, t: 48, w: 10.5, h: 43, label: 'Person 01', tag: 'Tracking', alignRight: false },
+  { l: 53.5, t: 45.5, w: 7.5, h: 27.5, label: 'Person 02', tag: 'Vest on', alignRight: false },
+  { l: 27, t: 49, w: 6.5, h: 22.5, label: 'P03', tag: 'Vest on', alignRight: true },
+  { l: 0.6, t: 50, w: 5.4, h: 25, label: 'P04', tag: '', alignRight: false },
+  { l: 76, t: 50, w: 3.8, h: 13, label: 'P05', tag: '', alignRight: false },
+];
+---
+
+<div class="kv relative w-full flex-1 overflow-hidden rounded-[14px] bg-night" data-kv>
+  <div class="kv-stage absolute top-1/2 left-1/2">
+    <img
+      src="/images/kvision-warehouse.webp"
+      alt="Warehouse aisle with workers walking between shelving, overlaid with illustrative detection boxes"
+      class="absolute inset-0 h-full w-full"
+      loading="lazy"
+      decoding="async"
+      width="2400"
+      height="1600"
+    />
+    <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="31,100 48,55 52.5,55 63,100" fill="rgb(36 89 207 / 0.16)" stroke="rgb(143 176 242 / 0.9)" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"></polygon>
+      <polyline points="47.5,57 45,66 42,76 39.5,90" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round" vector-effect="non-scaling-stroke" class="kv-trail"></polyline>
+    </svg>
+    <span class="absolute top-[56%] left-[50.5%] -translate-x-1/2 rounded-full bg-night/70 px-2 py-0.5 text-[10px] font-semibold tracking-[0.02em] whitespace-nowrap text-white" data-kv-box>Pedestrian lane</span>
+
+    {
+      boxes.map((b) => (
+        <div class="absolute" style={`left:${b.l}%;top:${b.t}%;width:${b.w}%;height:${b.h}%`} data-kv-box>
+          <span class="bracket inset-0" style="--bc:#fff;--bl:10px" />
+          <span class:list={['kv-label absolute -top-[22px] whitespace-nowrap', b.alignRight ? 'right-0' : 'left-0']}>
+            <span class="kv-id">{b.label}</span>
+            {b.tag && <span class="kv-tag">{b.tag}</span>}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_19_24/0.4),transparent_22%,transparent_78%,rgb(16_19_24/0.5))]" aria-hidden="true"></div>
+
+  <div class="absolute inset-x-0 top-0 flex items-center justify-between p-3.5">
+    <span class="inline-flex items-center gap-2 rounded-full bg-night/65 px-2.5 py-1 text-[11px] font-semibold text-white">
+      <span class="h-1.5 w-1.5 rounded-full bg-[#ff5a4f]"></span> REC · Cam 01 · Aisle B
+    </span>
+    <span class="demo-tag">Illustrative interface</span>
+  </div>
+
+  <div class="absolute inset-x-3.5 bottom-3.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-white">
+    <span class="kv-stat"><b class="tnum">5</b> people in view</span>
+    <span class="kv-stat"><b class="tnum">2</b> PPE confirmed</span>
+    <span class="kv-stat tnum ml-auto" data-clock>14:32:08</span>
+  </div>
+</div>
+
+<style>
+  .kv {
+    container-type: size;
+    aspect-ratio: 3 / 2;
+    min-height: 220px;
+  }
+  @media (min-width: 1024px) {
+    .kv {
+      aspect-ratio: auto;
+      min-height: 380px;
+    }
+  }
+  .kv-stage {
+    width: max(100cqw, 150cqh);
+    aspect-ratio: 3 / 2;
+    transform: translate(-50%, -50%);
+  }
+  .kv-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    font-size: 10.5px;
+    font-weight: 650;
+    line-height: 18px;
+    letter-spacing: 0.01em;
+  }
+  .kv-id {
+    background: #fff;
+    color: var(--color-ink);
+    padding: 0 6px;
+    border-radius: 4px 0 0 4px;
+  }
+  .kv-id:last-child {
+    border-radius: 4px;
+  }
+  .kv-tag {
+    background: var(--color-primary);
+    color: #fff;
+    padding: 0 6px;
+    border-radius: 0 4px 4px 0;
+  }
+  .kv-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgb(16 19 24 / 0.62);
+  }
+  @container (max-width: 520px) {
+    .kv-tag {
+      display: none;
+    }
+    .kv-id {
+      border-radius: 4px;
+    }
+  }
+  .kv-trail {
+    animation: trail 1.6s linear infinite;
+  }
+  @keyframes trail {
+    to {
+      stroke-dashoffset: -12;
+    }
+  }
+</style>

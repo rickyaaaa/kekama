@@ -1,0 +1,24 @@
+---
+// Placeholder wordmark until the official KEKAMA logo file is supplied.
+// Swap the inner markup for the official SVG; keep the wrapper and aria-label.
+interface Props {
+  tone?: 'ink' | 'light';
+  class?: string;
+}
+const { tone = 'ink', class: cls = '' } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-2.5 select-none', cls]} role="img" aria-label="KEKAMA">
+  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+    <circle cx="13" cy="13" r="11.25" stroke={tone === 'ink' ? '#101318' : '#ffffff'} stroke-width="1.5"></circle>
+    <circle cx="13" cy="13" r="6.5" fill="#2459CF"></circle>
+    <circle cx="15.4" cy="10.6" r="1.9" fill="#ffffff"></circle>
+  </svg>
+  <span
+    class:list={[
+      'text-[19px] leading-none font-[650] tracking-[-0.03em]',
+      tone === 'ink' ? 'text-ink' : 'text-white',
+    ]}
+    aria-hidden="true">KEKAMA</span
+  >
+</span>

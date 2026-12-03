@@ -1,0 +1,166 @@
+---
+import Icon from './ui/Icon.astro';
+const headline = 'Look More, Know More.';
+---
+
+<section id="top" class="hero-wrap mx-auto w-full pt-1 pb-4" aria-labelledby="hero-title">
+  <div
+    class="hero relative isolate flex min-h-[700px] flex-col items-center overflow-hidden rounded-[var(--radius-hero)] md:min-h-[760px] lg:h-[clamp(760px,calc(100svh-92px),1120px)]"
+    data-hero
+  >
+    <div class="hero-stage absolute inset-0 -z-10" data-hero-stage aria-hidden="true">
+      <div class="hero-fallback absolute inset-0"></div>
+    </div>
+
+    <div class="hero-copy relative z-10 flex flex-col items-center px-5 text-center" data-hero-copy>
+      <p class="hero-eyebrow inline-flex items-center gap-2 rounded-full bg-white/70 pr-3.5 pl-1.5 font-semibold tracking-[0.005em] text-ink" data-hero-item>
+        <span class="inline-grid h-5 w-5 place-items-center rounded-full bg-primary text-white">
+          <Icon name="eye" size={12} stroke={2} />
+        </span>
+        AI &amp; IoT Technology Solutions
+      </p>
+
+      <h1 id="hero-title" class="t-h1 hero-h1 max-w-[14ch] text-ink md:max-w-none" data-split>
+        {
+          headline.split(' ').map((w, i) => (
+            <span class="word-mask">
+              <span class="word" style={`--i:${i}`}>{w}</span>
+            </span>
+          ))
+        }
+      </h1>
+
+      <p class="hero-sub font-medium tracking-[-0.025em] text-ink" data-hero-item>
+        Empowering Business Through AI &amp; IoT Innovation.
+      </p>
+      <p class="hero-desc max-w-[38ch] leading-[1.6] text-ink-2" data-hero-item>
+        Transforming Data into Intelligence.<br />Turning Technology into Impact.
+      </p>
+
+      <div class="hero-ctas flex flex-wrap items-center justify-center gap-3" data-hero-item>
+        <a href="#solutions" class="btn btn-primary pr-2">
+          Explore Solutions
+          <span class="btn-orb"><Icon name="arrow-up-right" size={16} stroke={1.75} /></span>
+        </a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <p class="absolute bottom-6 left-7 z-10 hidden items-center gap-2 text-[12px] font-medium text-white/85 md:flex" data-hero-item>
+      <span class="relative inline-flex h-2 w-2">
+        <span class="hero-ping absolute inset-0 rounded-full bg-white/60"></span>
+        <span class="relative h-2 w-2 rounded-full bg-white"></span>
+      </span>
+      Optical intelligence core · live render
+    </p>
+    <p class="absolute right-7 bottom-6 z-10 hidden text-[12px] font-medium text-white/85 md:block" data-hero-item>
+      Established 2021
+    </p>
+  </div>
+</section>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (stage) {
+    const boot = () =>
+      import('../scripts/hero-core').then(({ mountHeroCore }) => mountHeroCore(stage, { reducedMotion: reduced }));
+    if ('requestIdleCallback' in window) (window as any).requestIdleCallback(boot, { timeout: 600 });
+    else setTimeout(boot, 120);
+  }
+</script>
+
+<style>
+  /* Fluid hero: fills the screen at every width; type and rhythm scale
+     with the viewport (1440px reproduces the token sizes exactly). */
+  .hero-wrap {
+    max-width: 2560px;
+    padding-inline: clamp(12px, 1.6vw, 40px);
+  }
+  .hero {
+    background: #dfe9fa;
+  }
+  .hero-copy {
+    padding-top: clamp(64px, min(5.9vw, 9.5svh), 136px);
+  }
+  .hero-eyebrow {
+    height: clamp(32px, 2.25vw, 42px);
+    font-size: clamp(12.5px, 0.87vw, 15.5px);
+  }
+  .hero-h1 {
+    margin-top: clamp(24px, min(1.95vw, 3.1svh), 44px);
+    font-size: clamp(2.5rem, min(0.9rem + 4.1vw, 8.6svh), 7rem);
+  }
+  .hero-sub {
+    margin-top: clamp(18px, min(1.67vw, 2.7svh), 36px);
+    font-size: clamp(1.125rem, min(0.7rem + 0.85vw, 2.55svh), 2rem);
+  }
+  .hero-desc {
+    margin-top: clamp(10px, 0.83vw, 18px);
+    font-size: clamp(0.97rem, min(0.5rem + 0.55vw, 1.85svh), 1.3rem);
+  }
+  .hero-ctas {
+    margin-top: clamp(32px, min(2.78vw, 4.4svh), 60px);
+  }
+  .hero-ctas :global(.btn) {
+    min-height: clamp(48px, 3.34vw, 62px);
+    font-size: clamp(15px, 1.04vw, 18.5px);
+    padding-inline: clamp(22px, 1.53vw, 30px);
+  }
+  .hero-ctas :global(.btn-primary) {
+    padding-right: clamp(8px, 0.56vw, 11px);
+  }
+  .hero-ctas :global(.btn-orb) {
+    width: clamp(32px, 2.23vw, 42px);
+    height: clamp(32px, 2.23vw, 42px);
+  }
+  .hero-fallback {
+    background:
+      radial-gradient(22% 24% at 50% 72%, #edf3fd, transparent 70%),
+      radial-gradient(70% 40% at 50% 100%, #14306f, transparent 75%),
+      linear-gradient(180deg, #f7f8fa 0%, #edf3fd 34%, #c4d6f8 50%, #5b86e6 66%, #2459cf 84%, #1a46ad 100%);
+    transition: opacity 1.2s var(--ease-out-quart);
+  }
+  .hero-stage :global(.hero-canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.4s var(--ease-out-quart);
+  }
+  .hero-stage:global(.is-rendered) :global(.hero-canvas) {
+    opacity: 1;
+  }
+  .hero-eyebrow {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.9), 0 6px 18px -10px rgb(36 89 207 / 0.5);
+  }
+  .word-mask {
+    display: inline-block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+    vertical-align: top;
+  }
+  .word-mask + .word-mask {
+    margin-left: 0.24em;
+  }
+  .word {
+    display: inline-block;
+  }
+  .hero-ping {
+    animation: ping 2.4s var(--ease-out-quart) infinite;
+  }
+  @keyframes ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    80%,
+    100% {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+</style>

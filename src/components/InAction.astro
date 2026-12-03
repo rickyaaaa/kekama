@@ -1,0 +1,278 @@
+---
+import Icon from './ui/Icon.astro';
+// Box coordinates: percentages of the 3:2 CCTV still.
+const people = [
+  { l: 8.6, t: 43, w: 5, h: 17.5, id: 'P-01', tag: 'Helmet · Vest' },
+  { l: 41.2, t: 43.2, w: 5, h: 16.8, id: 'P-02', tag: 'Helmet · Vest' },
+];
+const answer =
+  'The system detected movement in the monitored area and identified a safety-related event for review.';
+---
+
+<section id="in-action" class="on-night relative overflow-hidden bg-night py-24 text-night-ink lg:py-[128px]" aria-labelledby="action-title" data-demo>
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="absolute -top-[30%] left-1/2 h-[70%] w-[80%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(36_89_207/0.28),transparent)]"></div>
+  </div>
+
+  <div class="shell relative">
+    <div class="grid-12 items-end gap-y-6">
+      <div class="col-span-12 lg:col-span-7">
+        <p class="label" data-reveal>Integrated Intelligence</p>
+        <h2 id="action-title" class="t-h2 mt-5 text-white" data-reveal>See the World.<br />Understand What Happens.</h2>
+      </div>
+      <p class="col-span-12 max-w-[46ch] text-night-ink-2 lg:col-span-4 lg:col-start-9" data-reveal>
+        Combine visual intelligence and conversational AI to turn real-world events into actionable information.
+      </p>
+    </div>
+
+    <!-- Showcase -->
+    <div class="mt-14 rounded-[var(--radius-hero)] bg-night-2 p-3 shadow-[inset_0_0_0_1px_var(--color-night-line)] sm:p-4" data-reveal>
+      <div class="flex flex-wrap items-center justify-between gap-3 px-2 pt-1 pb-3 sm:px-3">
+        <div class="flex items-center gap-3 text-[13px] font-semibold">
+          <span class="text-white">KVision</span>
+          <span class="text-night-ink-2" aria-hidden="true">×</span>
+          <span class="text-white">KChat</span>
+        </div>
+        <span class="demo-tag"><Icon name="eye" size={12} stroke={1.75} /> Illustrative product demonstration<span class="hidden md:inline">&nbsp;· simulated footage and responses</span></span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 lg:grid-cols-12">
+        <!-- CCTV -->
+        <figure class="cctv relative overflow-hidden rounded-[16px] bg-black lg:col-span-7 [container-type:inline-size]" data-cctv>
+          <div class="relative aspect-[3/2]">
+            <img
+              src="/images/cctv-hall.webp"
+              alt="Simulated security camera view of a large warehouse hall with three workers in safety vests"
+              class="cctv-img absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+              decoding="async"
+              width="2000"
+              height="1334"
+            />
+            <div class="cctv-scanlines absolute inset-0" aria-hidden="true"></div>
+            <div class="cctv-sweep absolute inset-x-0 top-0 h-[38%]" aria-hidden="true" data-sweep></div>
+
+            <!-- Restricted zone -->
+            <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="66,62 79,40 100,38 100,66" fill="rgb(245 166 35 / 0.14)" stroke="#F5A623" stroke-width="1.25" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" data-zone></polygon>
+            </svg>
+            <span class="absolute top-[33%] left-[80%] inline-flex items-center gap-1 rounded bg-black/70 whitespace-nowrap px-1.5 py-0.5 text-[10px] font-semibold text-amber" data-zone-label data-zl>
+              <Icon name="alert" size={11} stroke={2} /> Restricted area
+            </span>
+
+            {
+              people.map((p, i) => (
+                <div class="absolute" style={`left:${p.l}%;top:${p.t}%;width:${p.w}%;height:${p.h}%`} data-det>
+                  <span class="bracket inset-0" style="--bc:#8fb0f2;--bl:9px" />
+                  <span class="det-label absolute -top-[21px] left-0">
+                    <b>{p.id}</b>
+                    <span>{p.tag}</span>
+                  </span>
+                </div>
+              ))
+            }
+
+            <!-- Event subject -->
+            <div class="absolute" style="left:87%;top:43%;width:5.4%;height:16%" data-det data-event>
+              <span class="bracket inset-0" style="--bc:#F5A623;--bl:9px;--bw:2px"></span>
+              <span class="det-label det-label--event absolute right-0 -bottom-[23px]">
+                <b>P-03</b><span>Zone entry</span>
+              </span>
+            </div>
+
+            <!-- HUD -->
+            <div class="absolute inset-x-0 top-0 flex items-start justify-between p-3 text-[11px] font-semibold text-white sm:p-4">
+              <div class="space-y-1 rounded-lg bg-black/55 px-2.5 py-1.5">
+                <p class="flex items-center gap-1.5"><span class="rec-dot h-2 w-2 rounded-full bg-[#ff5a4f]"></span> REC · CAM 03</p>
+                <p class="text-white/70">Warehouse Hall · North</p>
+              </div>
+              <p class="tnum rounded bg-black/55 px-2 py-1" data-cctv-clock>2026-12-02 · 14:32:08</p>
+            </div>
+
+            <div class="absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-2 sm:inset-x-4 sm:bottom-4">
+              <span class="hud-chip"><Icon name="person" size={12} stroke={1.75} /> <b class="tnum">3</b> people</span>
+              <span class="hud-chip hud-chip--event" data-event-chip><Icon name="alert" size={12} stroke={2} /> 1 event for review</span>
+            </div>
+          </div>
+        </figure>
+
+        <!-- Assistant -->
+        <div class="flex flex-col rounded-[16px] bg-night-3 lg:col-span-5" data-chat>
+          <div class="flex items-center gap-2.5 border-b border-night-line px-4 py-3.5 sm:px-5">
+            <span class="inline-grid h-7 w-7 place-items-center rounded-full bg-primary text-white"><Icon name="spark" size={14} stroke={1.75} /></span>
+            <div>
+              <p class="text-[13px] font-semibold text-white">KChat</p>
+              <p class="text-[11px] text-night-ink-2">Connected to KVision · CAM 03</p>
+            </div>
+          </div>
+
+          <div class="flex flex-1 flex-col justify-end gap-4 px-4 py-5 sm:px-5" aria-live="polite">
+            <div class="ml-auto max-w-[85%]" data-msg-user>
+              <p class="rounded-[14px] rounded-br-[4px] bg-white px-3.5 py-2.5 text-[14px] leading-snug text-ink">What happened in the monitored area?</p>
+              <p class="mt-1.5 text-right text-[11px] text-night-ink-2">Operations lead · 14:32</p>
+            </div>
+
+            <div class="max-w-[92%]" data-msg-ai>
+              <div class="rounded-[14px] rounded-bl-[4px] bg-night-2 px-3.5 py-3 text-[14px] leading-[1.55] text-night-ink shadow-[inset_0_0_0_1px_var(--color-night-line)]">
+                <p class="typing-dots mb-1 hidden gap-1" data-typing aria-hidden="true"><span></span><span></span><span></span></p>
+                <p data-answer data-full={answer}>{answer}</p>
+                <div class="mt-3 flex items-center gap-2.5 rounded-[10px] bg-black/30 p-2" data-answer-ref>
+                  <span class="relative block h-10 w-14 shrink-0 overflow-hidden rounded-md">
+                    <img src="/images/cctv-hall.webp" alt="" class="h-full w-full object-cover object-[88%_50%] scale-[2.2]" loading="lazy" />
+                    <span class="bracket inset-[22%_30%]" style="--bc:#F5A623;--bl:5px"></span>
+                  </span>
+                  <span class="text-[12px] leading-snug">
+                    <span class="flex items-center gap-1 font-semibold text-amber"><Icon name="alert" size={12} stroke={2} /> Restricted area entry</span>
+                    <span class="tnum text-night-ink-2">CAM 03 · 14:32:04 · Flagged for review</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-3 mt-0 flex items-center gap-2 rounded-full bg-night-2 py-1.5 pr-1.5 pl-4 shadow-[inset_0_0_0_1px_var(--color-night-line)]" aria-hidden="true">
+            <span class="flex-1 truncate text-[13px] text-night-ink-2">Ask about any camera or event…</span>
+            <span class="inline-grid h-9 w-9 place-items-center rounded-full bg-primary text-white"><Icon name="send" size={15} stroke={1.75} /></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workflow -->
+      <ol class="workflow relative mt-3 grid grid-cols-1 gap-3 rounded-[16px] bg-night-3 p-5 sm:grid-cols-3 sm:p-6" data-flow>
+        <div class="pointer-events-none absolute top-[45px] right-[16.66%] left-[16.66%] hidden h-[2px] rounded-full bg-night-line sm:block" aria-hidden="true">
+          <div class="h-full origin-left rounded-full bg-[#5B86E6]" data-flow-line></div>
+        </div>
+        <span class="flow-pulse pointer-events-none absolute top-[42px] left-[16.66%] hidden h-2 w-2 -translate-x-1/2 rounded-full bg-white sm:block" aria-hidden="true" data-flow-pulse></span>
+        {
+          [
+            { n: 'Detection', d: 'KVision spots people, objects and zone activity on camera.', icon: 'eye' },
+            { n: 'Understanding', d: 'KChat explains what happened, in plain language, on request.', icon: 'spark' },
+            { n: 'Action', d: 'The right person reviews the event and responds.', icon: 'check' },
+          ].map((s, i) => (
+            <li class="flow-step relative flex flex-col items-center text-center" data-step>
+              <span class="relative z-10 inline-grid h-11 w-11 place-items-center rounded-full bg-night-2 text-[#8fb0f2] shadow-[inset_0_0_0_1px_var(--color-night-line)]" data-step-node>
+                <Icon name={s.icon} size={18} stroke={1.75} />
+              </span>
+              <p class="mt-3 text-[15px] font-semibold text-white">
+                <span class="tnum mr-1.5 text-night-ink-2">0{i + 1}</span>
+                {s.n}
+              </p>
+              <p class="mt-1 max-w-[30ch] text-[13.5px] leading-snug text-night-ink-2">{s.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cctv-img {
+    filter: grayscale(0.55) contrast(1.08) brightness(0.92) saturate(0.9);
+  }
+  .cctv::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 120px rgb(0 0 0 / 0.55);
+  }
+  .cctv-scanlines {
+    background: linear-gradient(rgb(255 255 255 / 0.035) 50%, transparent 50%) 0 0 / 100% 3px;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+  .cctv-sweep {
+    background: linear-gradient(180deg, transparent, rgb(91 134 230 / 0.16) 85%, rgb(143 176 242 / 0.7) 100%);
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .det-label {
+    display: inline-flex;
+    white-space: nowrap;
+    font-size: 10px;
+    line-height: 17px;
+    font-weight: 600;
+  }
+  .det-label b {
+    background: #8fb0f2;
+    color: #0b1220;
+    padding: 0 5px;
+    border-radius: 3px 0 0 3px;
+    font-weight: 700;
+  }
+  .det-label span {
+    background: rgb(0 0 0 / 0.72);
+    color: #fff;
+    padding: 0 5px;
+    border-radius: 0 3px 3px 0;
+  }
+  .det-label--event b {
+    background: var(--color-amber);
+  }
+  .hud-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.6);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .hud-chip--event {
+    color: var(--color-amber);
+    box-shadow: inset 0 0 0 1px rgb(245 166 35 / 0.5);
+  }
+  .rec-dot {
+    animation: blink 1.6s steps(2, start) infinite;
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  .typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-night-ink-2);
+    animation: dot 1s var(--ease-out-quart) infinite;
+  }
+  .typing-dots span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .typing-dots span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  @keyframes dot {
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+  }
+  @container (max-width: 560px) {
+    .det-label span {
+      display: none;
+    }
+    .det-label b {
+      border-radius: 3px;
+    }
+    [data-zl] {
+      left: auto !important;
+      right: 3%;
+    }
+  }
+  .flow-pulse {
+    opacity: 0;
+    box-shadow: 0 0 0 4px rgb(91 134 230 / 0.35), 0 0 18px 4px rgb(91 134 230 / 0.6);
+  }
+</style>

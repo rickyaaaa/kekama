@@ -1,0 +1,158 @@
+---
+import Logo from './ui/Logo.astro';
+import Icon from './ui/Icon.astro';
+import { site } from '../data/site';
+
+const solutions = [
+  { label: 'KVision', href: '#solutions' },
+  { label: 'KChat', href: '#solutions' },
+  { label: 'KInsight', href: '#solutions' },
+  { label: 'Integrated Intelligence', href: '#in-action' },
+];
+const company = [
+  { label: 'About Us', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Partnerships', href: '#partnerships' },
+  { label: 'Contact Us', href: '#contact' },
+];
+const contact = [
+  { icon: 'mail', label: 'Email', value: site.contact.email, href: site.contact.email ? `mailto:${site.contact.email}` : null },
+  { icon: 'phone', label: 'Phone', value: site.contact.phone, href: site.contact.phone ? `tel:${site.contact.phone.replace(/\s/g, '')}` : null },
+  { icon: 'pin', label: 'Office', value: site.contact.address, href: null },
+];
+const social = [
+  { icon: 'linkedin', label: 'LinkedIn', href: site.social.linkedin },
+  { icon: 'instagram', label: 'Instagram', href: site.social.instagram },
+  { icon: 'youtube', label: 'YouTube', href: site.social.youtube },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-canvas pt-20 pb-8 lg:pt-24" aria-labelledby="footer-title">
+  <h2 id="footer-title" class="sr-only">Site footer</h2>
+  <div class="shell">
+    <div class="grid-12 gap-y-12">
+      <div class="col-span-12 lg:col-span-4">
+        <Logo />
+        <p class="mt-5 max-w-[40ch] text-[15px] text-ink-2">
+          Enterprise technology for Artificial Intelligence, Computer Vision, Conversational AI and Internet of Things.
+          Established in {site.established}.
+        </p>
+        <ul class="mt-6 flex gap-2" aria-label="Social media">
+          {
+            social.map((s) =>
+              s.href ? (
+                <li>
+                  <a href={s.href} class="social" aria-label={s.label} rel="noopener" target="_blank">
+                    <Icon name={s.icon} size={18} />
+                  </a>
+                </li>
+              ) : (
+                <li>
+                  <span class="social is-pending" title={`${s.label}: link to be added`}>
+                    <Icon name={s.icon} size={18} />
+                    <span class="sr-only">{s.label} (link to be added)</span>
+                  </span>
+                </li>
+              ),
+            )
+          }
+        </ul>
+      </div>
+
+      <nav class="col-span-6 sm:col-span-4 lg:col-span-2 lg:col-start-6" aria-label="Solutions">
+        <h3 class="t-label text-ink-3">Solutions</h3>
+        <ul class="mt-4 space-y-1">
+          {solutions.map((l) => <li><a href={l.href} class="foot-link">{l.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="col-span-6 sm:col-span-4 lg:col-span-2" aria-label="Company">
+        <h3 class="t-label text-ink-3">Company</h3>
+        <ul class="mt-4 space-y-1">
+          {company.map((l) => <li><a href={l.href} class="foot-link">{l.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div id="footer-contact" class="col-span-12 sm:col-span-4 lg:col-span-3">
+        <h3 class="t-label text-ink-3">Contact</h3>
+        <ul class="mt-4 space-y-3">
+          {
+            contact.map((c) => (
+              <li class="flex items-start gap-3 text-[15px]">
+                <span class="mt-0.5 inline-grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]">
+                  <Icon name={c.icon} size={15} />
+                </span>
+                <span>
+                  <span class="block text-[12px] font-medium text-ink-3">{c.label}</span>
+                  {c.value ? (
+                    c.href ? (
+                      <a href={c.href} class="font-medium hover:text-primary">{c.value}</a>
+                    ) : (
+                      <span class="font-medium">{c.value}</span>
+                    )
+                  ) : (
+                    <span class="text-ink-2 italic">To be confirmed</span>
+                  )}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-20 select-none overflow-hidden" aria-hidden="true">
+      <p class="foot-mark">KEKAMA</p>
+    </div>
+
+    <div class="flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} KEKAMA. All rights reserved.</p>
+      <p>Look More, Know More.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-ink);
+    transition: color 0.25s;
+  }
+  .foot-link:hover {
+    color: var(--color-primary);
+  }
+  .social {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    transition: background-color 0.3s, color 0.3s;
+  }
+  a.social:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .social.is-pending {
+    color: var(--color-ink-3);
+    background: transparent;
+  }
+  .foot-mark {
+    font-size: clamp(5rem, 19.5vw, 18.5rem);
+    line-height: 0.78;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    color: transparent;
+    -webkit-text-stroke: 1px #cfd6e0;
+    text-align: center;
+    transform: translateY(8%);
+  }
+</style>
