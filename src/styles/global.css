@@ -98,9 +98,11 @@
 }
 
 @layer components {
+  /* Content edges line up with the nav and the hero card at every width:
+     hero inset clamp(12px,1.6vw,40px) + 24px. ~48px at 1440, ~55px at 1920. */
   .shell {
     width: 100%;
-    max-width: 1440px;
+    max-width: 2560px;
     margin-inline: auto;
     padding-inline: 20px;
   }
@@ -111,14 +113,14 @@
   }
   @media (min-width: 1024px) {
     .shell {
-      padding-inline: 48px;
+      padding-inline: calc(clamp(12px, 1.6vw, 40px) + 24px);
     }
   }
 
   .grid-12 {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 16px;
+    column-gap: clamp(16px, 1.1vw, 28px);
   }
 
   /* Type scale (client tokens) */
@@ -130,14 +132,14 @@
     text-wrap: balance;
   }
   .t-h2 {
-    font-size: clamp(2rem, 1.45rem + 1.75vw, 3rem);
+    font-size: clamp(2rem, 1.45rem + 1.75vw, 4rem);
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.04em;
     text-wrap: balance;
   }
   .t-h3 {
-    font-size: clamp(1.375rem, 1.15rem + 0.6vw, 1.75rem);
+    font-size: clamp(1.375rem, 1.15rem + 0.6vw, 2.125rem);
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -0.03em;
@@ -149,7 +151,7 @@
     letter-spacing: 0.01em;
   }
   .t-lead {
-    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.4375rem);
     line-height: 1.55;
     letter-spacing: -0.01em;
   }

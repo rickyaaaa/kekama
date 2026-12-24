@@ -59,7 +59,7 @@ const industries = [
 ];
 ---
 
-<section class="bg-white py-24 lg:py-[120px]" aria-labelledby="ind-title">
+<section class="bg-white py-24 lg:py-[clamp(120px,8.33vw,176px)]" aria-labelledby="ind-title">
   <div class="shell">
     <div class="grid-12 items-end gap-y-6">
       <div class="col-span-12 lg:col-span-7">
@@ -70,7 +70,7 @@ const industries = [
       </p>
     </div>
 
-    <ul class="ind mt-14 flex flex-col gap-3 lg:h-[580px] lg:flex-row" data-ind data-reveal>
+    <ul class="ind mt-14 flex flex-col gap-3 lg:h-[clamp(580px,40vw,860px)] lg:flex-row" data-ind data-reveal>
       {
         industries.map((it, i) => (
           <li class="ind-panel group relative overflow-hidden rounded-[var(--radius-card)] bg-night" data-active={i === 0 ? 'true' : 'false'} data-ind-panel>
