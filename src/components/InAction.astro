@@ -28,7 +28,7 @@ const answer =
     <!-- Showcase -->
     <div class="mt-14 rounded-[var(--radius-hero)] bg-night-2 p-3 shadow-[inset_0_0_0_1px_var(--color-night-line)] sm:p-4" data-reveal>
       <div class="flex flex-wrap items-center justify-between gap-3 px-2 pt-1 pb-3 sm:px-3">
-        <div class="flex items-center gap-3 text-[13px] font-semibold">
+        <div class="flex items-center gap-3 text-[length:calc(13px_+_13*var(--g))] font-semibold">
           <span class="text-white">KVision</span>
           <span class="text-night-ink-2" aria-hidden="true">×</span>
           <span class="text-white">KChat</span>
@@ -56,7 +56,7 @@ const answer =
             <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="66,62 79,40 100,38 100,66" fill="rgb(245 166 35 / 0.14)" stroke="#F5A623" stroke-width="1.25" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" data-zone></polygon>
             </svg>
-            <span class="absolute top-[33%] left-[80%] inline-flex items-center gap-1 rounded bg-black/70 whitespace-nowrap px-1.5 py-0.5 text-[10px] font-semibold text-amber" data-zone-label data-zl>
+            <span class="absolute top-[33%] left-[80%] inline-flex items-center gap-1 rounded bg-black/70 whitespace-nowrap px-1.5 py-0.5 text-[length:calc(10px_+_10*var(--g))] font-semibold text-amber" data-zone-label data-zl>
               <Icon name="alert" size={11} stroke={2} /> Restricted area
             </span>
 
@@ -81,7 +81,7 @@ const answer =
             </div>
 
             <!-- HUD -->
-            <div class="absolute inset-x-0 top-0 flex items-start justify-between p-3 text-[11px] font-semibold text-white sm:p-4">
+            <div class="absolute inset-x-0 top-0 flex items-start justify-between p-3 text-[length:calc(11px_+_11*var(--g))] font-semibold text-white sm:p-4">
               <div class="space-y-1 rounded-lg bg-black/55 px-2.5 py-1.5">
                 <p class="flex items-center gap-1.5"><span class="rec-dot h-2 w-2 rounded-full bg-[#ff5a4f]"></span> REC · CAM 03</p>
                 <p class="text-white/70">Warehouse Hall · North</p>
@@ -101,19 +101,19 @@ const answer =
           <div class="flex items-center gap-2.5 border-b border-night-line px-4 py-3.5 sm:px-5">
             <span class="inline-grid h-7 w-7 place-items-center rounded-full bg-primary text-white"><Icon name="spark" size={14} stroke={1.75} /></span>
             <div>
-              <p class="text-[13px] font-semibold text-white">KChat</p>
-              <p class="text-[11px] text-night-ink-2">Connected to KVision · CAM 03</p>
+              <p class="text-[length:calc(13px_+_13*var(--g))] font-semibold text-white">KChat</p>
+              <p class="text-[length:calc(11px_+_11*var(--g))] text-night-ink-2">Connected to KVision · CAM 03</p>
             </div>
           </div>
 
           <div class="flex flex-1 flex-col justify-end gap-4 px-4 py-5 sm:px-5" aria-live="polite">
             <div class="ml-auto max-w-[85%]" data-msg-user>
-              <p class="rounded-[14px] rounded-br-[4px] bg-white px-3.5 py-2.5 text-[14px] leading-snug text-ink">What happened in the monitored area?</p>
-              <p class="mt-1.5 text-right text-[11px] text-night-ink-2">Operations lead · 14:32</p>
+              <p class="rounded-[14px] rounded-br-[4px] bg-white px-3.5 py-2.5 text-[length:calc(14px_+_14*var(--g))] leading-snug text-ink">What happened in the monitored area?</p>
+              <p class="mt-1.5 text-right text-[length:calc(11px_+_11*var(--g))] text-night-ink-2">Operations lead · 14:32</p>
             </div>
 
             <div class="max-w-[92%]" data-msg-ai>
-              <div class="rounded-[14px] rounded-bl-[4px] bg-night-2 px-3.5 py-3 text-[14px] leading-[1.55] text-night-ink shadow-[inset_0_0_0_1px_var(--color-night-line)]">
+              <div class="rounded-[14px] rounded-bl-[4px] bg-night-2 px-3.5 py-3 text-[length:calc(14px_+_14*var(--g))] leading-[1.55] text-night-ink shadow-[inset_0_0_0_1px_var(--color-night-line)]">
                 <p class="typing-dots mb-1 hidden gap-1" data-typing aria-hidden="true"><span></span><span></span><span></span></p>
                 <p data-answer data-full={answer}>{answer}</p>
                 <div class="mt-3 flex items-center gap-2.5 rounded-[10px] bg-black/30 p-2" data-answer-ref>
@@ -121,7 +121,7 @@ const answer =
                     <img src="/images/cctv-hall.webp" alt="" class="h-full w-full object-cover object-[88%_50%] scale-[2.2]" loading="lazy" />
                     <span class="bracket inset-[22%_30%]" style="--bc:#F5A623;--bl:5px"></span>
                   </span>
-                  <span class="text-[12px] leading-snug">
+                  <span class="text-[length:calc(12px_+_12*var(--g))] leading-snug">
                     <span class="flex items-center gap-1 font-semibold text-amber"><Icon name="alert" size={12} stroke={2} /> Restricted area entry</span>
                     <span class="tnum text-night-ink-2">CAM 03 · 14:32:04 · Flagged for review</span>
                   </span>
@@ -131,7 +131,7 @@ const answer =
           </div>
 
           <div class="m-3 mt-0 flex items-center gap-2 rounded-full bg-night-2 py-1.5 pr-1.5 pl-4 shadow-[inset_0_0_0_1px_var(--color-night-line)]" aria-hidden="true">
-            <span class="flex-1 truncate text-[13px] text-night-ink-2">Ask about any camera or event…</span>
+            <span class="flex-1 truncate text-[length:calc(13px_+_13*var(--g))] text-night-ink-2">Ask about any camera or event…</span>
             <span class="inline-grid h-9 w-9 place-items-center rounded-full bg-primary text-white"><Icon name="send" size={15} stroke={1.75} /></span>
           </div>
         </div>
@@ -153,11 +153,11 @@ const answer =
               <span class="relative z-10 inline-grid h-11 w-11 place-items-center rounded-full bg-night-2 text-[#8fb0f2] shadow-[inset_0_0_0_1px_var(--color-night-line)]" data-step-node>
                 <Icon name={s.icon} size={18} stroke={1.75} />
               </span>
-              <p class="mt-3 text-[15px] font-semibold text-white">
+              <p class="mt-3 text-[length:calc(15px_+_15*var(--g))] font-semibold text-white">
                 <span class="tnum mr-1.5 text-night-ink-2">0{i + 1}</span>
                 {s.n}
               </p>
-              <p class="mt-1 max-w-[30ch] text-[13.5px] leading-snug text-night-ink-2">{s.d}</p>
+              <p class="mt-1 max-w-[30ch] text-[length:calc(13.5px_+_13.5*var(--g))] leading-snug text-night-ink-2">{s.d}</p>
             </li>
           ))
         }
@@ -191,7 +191,7 @@ const answer =
   .det-label {
     display: inline-flex;
     white-space: nowrap;
-    font-size: 10px;
+    font-size: calc(10px + 10 * var(--g));
     line-height: 17px;
     font-weight: 600;
   }
@@ -220,7 +220,7 @@ const answer =
     border-radius: 999px;
     background: rgb(0 0 0 / 0.6);
     color: #fff;
-    font-size: 11.5px;
+    font-size: calc(11.5px + 11.5 * var(--g));
     font-weight: 600;
   }
   .hud-chip--event {

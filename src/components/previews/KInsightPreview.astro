@@ -14,7 +14,7 @@ const last = pts[pts.length - 1];
 
 <div class="ki w-full rounded-[14px] bg-canvas p-4" data-ki>
   <div class="flex items-center justify-between">
-    <span class="inline-flex items-center gap-2 text-[12px] font-semibold text-ink">
+    <span class="inline-flex items-center gap-2 text-[length:calc(12px_+_12*var(--g))] font-semibold text-ink">
       <span class="inline-grid h-6 w-6 place-items-center rounded-full bg-ink text-white"><Icon name="sensor" size={13} stroke={1.75} /></span>
       Building A · Floor 3
     </span>
@@ -23,21 +23,21 @@ const last = pts[pts.length - 1];
 
   <div class="mt-3 grid grid-cols-3 gap-2">
     <div class="rounded-[10px] bg-white p-2.5">
-      <p class="flex items-center gap-1 text-[10.5px] font-semibold text-ink-2"><Icon name="thermo" size={12} /> Temp</p>
-      <p class="tnum mt-0.5 text-[17px] font-semibold tracking-[-0.03em]"><span data-ki-count="24.6" data-decimals="1">24.6</span><span class="text-[11px] font-medium text-ink-3"> °C</span></p>
+      <p class="flex items-center gap-1 text-[length:calc(10.5px_+_10.5*var(--g))] font-semibold text-ink-2"><Icon name="thermo" size={12} /> Temp</p>
+      <p class="tnum mt-0.5 text-[length:calc(17px_+_17*var(--g))] font-semibold tracking-[-0.03em]"><span data-ki-count="24.6" data-decimals="1">24.6</span><span class="text-[length:calc(11px_+_11*var(--g))] font-medium text-ink-3"> °C</span></p>
     </div>
     <div class="rounded-[10px] bg-white p-2.5">
-      <p class="flex items-center gap-1 text-[10.5px] font-semibold text-ink-2"><Icon name="drop" size={12} /> Humidity</p>
-      <p class="tnum mt-0.5 text-[17px] font-semibold tracking-[-0.03em]"><span data-ki-count="58" data-decimals="0">58</span><span class="text-[11px] font-medium text-ink-3"> %</span></p>
+      <p class="flex items-center gap-1 text-[length:calc(10.5px_+_10.5*var(--g))] font-semibold text-ink-2"><Icon name="drop" size={12} /> Humidity</p>
+      <p class="tnum mt-0.5 text-[length:calc(17px_+_17*var(--g))] font-semibold tracking-[-0.03em]"><span data-ki-count="58" data-decimals="0">58</span><span class="text-[length:calc(11px_+_11*var(--g))] font-medium text-ink-3"> %</span></p>
     </div>
     <div class="rounded-[10px] bg-white p-2.5">
-      <p class="flex items-center gap-1 text-[10.5px] font-semibold text-ink-2"><Icon name="bolt" size={12} /> Power</p>
-      <p class="tnum mt-0.5 text-[17px] font-semibold tracking-[-0.03em]"><span data-ki-count="12.4" data-decimals="1">12.4</span><span class="text-[11px] font-medium text-ink-3"> kW</span></p>
+      <p class="flex items-center gap-1 text-[length:calc(10.5px_+_10.5*var(--g))] font-semibold text-ink-2"><Icon name="bolt" size={12} /> Power</p>
+      <p class="tnum mt-0.5 text-[length:calc(17px_+_17*var(--g))] font-semibold tracking-[-0.03em]"><span data-ki-count="12.4" data-decimals="1">12.4</span><span class="text-[length:calc(11px_+_11*var(--g))] font-medium text-ink-3"> kW</span></p>
     </div>
   </div>
 
   <div class="mt-2 rounded-[10px] bg-white p-2.5">
-    <div class="flex items-center justify-between text-[10.5px] font-semibold text-ink-2">
+    <div class="flex items-center justify-between text-[length:calc(10.5px_+_10.5*var(--g))] font-semibold text-ink-2">
       <span>Temperature · last 60 min</span>
       <span class="inline-flex items-center gap-1 text-ink"><Icon name="check" size={12} stroke={2} class="text-primary" /> Normal</span>
     </div>
@@ -56,8 +56,8 @@ const last = pts[pts.length - 1];
   </div>
 
   <div class="mt-2 flex items-center justify-between rounded-[10px] bg-white px-2.5 py-2">
-    <span class="flex items-center gap-1.5 text-[11.5px] font-semibold"><Icon name="wind" size={13} class="text-ink-2" /> HVAC Zone B</span>
-    <span class="flex items-center gap-2 text-[11px] font-semibold text-ink-2">
+    <span class="flex items-center gap-1.5 text-[length:calc(11.5px_+_11.5*var(--g))] font-semibold"><Icon name="wind" size={13} class="text-ink-2" /> HVAC Zone B</span>
+    <span class="flex items-center gap-2 text-[length:calc(11px_+_11*var(--g))] font-semibold text-ink-2">
       On
       <span class="relative inline-block h-[18px] w-8 rounded-full bg-primary" aria-hidden="true"><span class="absolute top-[2px] right-[2px] h-[14px] w-[14px] rounded-full bg-white"></span></span>
     </span>

@@ -26,7 +26,7 @@ const boxes = [
       <polygon points="31,100 48,55 52.5,55 63,100" fill="rgb(36 89 207 / 0.16)" stroke="rgb(143 176 242 / 0.9)" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"></polygon>
       <polyline points="47.5,57 45,66 42,76 39.5,90" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round" vector-effect="non-scaling-stroke" class="kv-trail"></polyline>
     </svg>
-    <span class="absolute top-[56%] left-[50.5%] -translate-x-1/2 rounded-full bg-night/70 px-2 py-0.5 text-[10px] font-semibold tracking-[0.02em] whitespace-nowrap text-white" data-kv-box>Pedestrian lane</span>
+    <span class="absolute top-[56%] left-[50.5%] -translate-x-1/2 rounded-full bg-night/70 px-2 py-0.5 text-[length:calc(10px_+_10*var(--g))] font-semibold tracking-[0.02em] whitespace-nowrap text-white" data-kv-box>Pedestrian lane</span>
 
     {
       boxes.map((b) => (
@@ -44,13 +44,13 @@ const boxes = [
   <div class="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_19_24/0.4),transparent_22%,transparent_78%,rgb(16_19_24/0.5))]" aria-hidden="true"></div>
 
   <div class="absolute inset-x-0 top-0 flex items-center justify-between p-3.5">
-    <span class="inline-flex items-center gap-2 rounded-full bg-night/65 px-2.5 py-1 text-[11px] font-semibold text-white">
+    <span class="inline-flex items-center gap-2 rounded-full bg-night/65 px-2.5 py-1 text-[length:calc(11px_+_11*var(--g))] font-semibold text-white">
       <span class="h-1.5 w-1.5 rounded-full bg-[#ff5a4f]"></span> REC · Cam 01 · Aisle B
     </span>
     <span class="demo-tag">Illustrative interface</span>
   </div>
 
-  <div class="absolute inset-x-3.5 bottom-3.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-white">
+  <div class="absolute inset-x-3.5 bottom-3.5 flex flex-wrap items-center gap-2 text-[length:calc(11px_+_11*var(--g))] font-semibold text-white">
     <span class="kv-stat"><b class="tnum">5</b> people in view</span>
     <span class="kv-stat"><b class="tnum">2</b> PPE confirmed</span>
     <span class="kv-stat tnum ml-auto" data-clock>14:32:08</span>
@@ -78,7 +78,7 @@ const boxes = [
     display: inline-flex;
     align-items: center;
     gap: 1px;
-    font-size: 10.5px;
+    font-size: calc(10.5px + 10.5 * var(--g));
     font-weight: 650;
     line-height: 18px;
     letter-spacing: 0.01em;

@@ -16,7 +16,7 @@ const { tone = 'ink', class: cls = '' } = Astro.props;
   </svg>
   <span
     class:list={[
-      'text-[19px] leading-none font-[650] tracking-[-0.03em]',
+      'text-[length:calc(19px_+_19*var(--g))] leading-none font-[650] tracking-[-0.03em]',
       tone === 'ink' ? 'text-ink' : 'text-white',
     ]}
     aria-hidden="true">KEKAMA</span

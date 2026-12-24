@@ -35,7 +35,7 @@ const SLOTS = 2;
               <span class="inline-grid h-9 w-9 place-items-center rounded-full bg-soft-2 text-primary">
                 <Icon name={c.icon} size={17} />
               </span>
-              <h3 class="text-[15px] leading-tight font-semibold tracking-[-0.015em]">{c.name}</h3>
+              <h3 class="text-[length:calc(15px_+_15*var(--g))] leading-tight font-semibold tracking-[-0.015em]">{c.name}</h3>
             </div>
             <ul class="mt-6 grid flex-1 grid-cols-2 gap-2.5 lg:flex lg:flex-col" aria-label={`${c.name} partners`}>
               {c.logos.map((l) => (
@@ -44,14 +44,14 @@ const SLOTS = 2;
                 </li>
               ))}
               {Array.from({ length: Math.max(0, SLOTS - c.logos.length) }).map(() => (
-                <li class="logo-slot grid h-[72px] place-items-center rounded-xl text-[11.5px] font-medium text-ink-3">Partner logo</li>
+                <li class="logo-slot grid h-[72px] place-items-center rounded-xl text-[length:calc(11.5px_+_11.5*var(--g))] font-medium text-ink-3">Partner logo</li>
               ))}
             </ul>
           </div>
         ))
       }
     </div>
-    <p class="mt-4 text-[13px] text-ink-3" data-reveal>Logo areas are reserved for approved partners and shown in monochrome.</p>
+    <p class="mt-4 text-[length:calc(13px_+_13*var(--g))] text-ink-3" data-reveal>Logo areas are reserved for approved partners and shown in monochrome.</p>
   </div>
 </section>
 

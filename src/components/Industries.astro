@@ -87,17 +87,17 @@ const industries = [
                 <span class="inline-grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/14 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)]">
                   <Icon name={it.icon} size={20} />
                 </span>
-                <span class="ind-products text-[12px] font-semibold text-white/85">{it.products}</span>
+                <span class="ind-products text-[length:calc(12px_+_12*var(--g))] font-semibold text-white/85">{it.products}</span>
               </div>
 
               <div>
-                <h3 class="ind-title text-[24px] leading-[1.1] font-medium tracking-[-0.035em] lg:text-[28px]">{it.title}</h3>
+                <h3 class="ind-title text-[length:calc(24px_+_24*var(--g))] leading-[1.1] font-medium tracking-[-0.035em] lg:text-[length:calc(28px_+_28*var(--g))]">{it.title}</h3>
                 <div id={`ind-${it.key}`} class="ind-body">
                   <div class="overflow-hidden">
-                    <p class="mt-3 max-w-[38ch] text-[15px] text-white/85">{it.body}</p>
+                    <p class="mt-3 max-w-[38ch] text-[length:calc(15px_+_15*var(--g))] text-white/85">{it.body}</p>
                     <ul class="mt-4 flex flex-wrap gap-2">
                       {it.tags.map((t) => (
-                        <li class="inline-flex h-7 items-center gap-1.5 rounded-full bg-white/14 px-3 text-[12px] font-semibold shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)]">
+                        <li class="inline-flex h-7 items-center gap-1.5 rounded-full bg-white/14 px-3 text-[length:calc(12px_+_12*var(--g))] font-semibold shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)]">
                           <span class="h-1.5 w-1.5 rounded-full bg-[#8fb0f2]" />
                           {t}
                         </li>
@@ -194,7 +194,7 @@ const industries = [
       opacity: 1;
     }
     .ind-panel[data-active='false'] .ind-title {
-      font-size: 20px;
+      font-size: calc(20px + 20 * var(--g));
       max-width: 9ch;
     }
     .ind-body p {

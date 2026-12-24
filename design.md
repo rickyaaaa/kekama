@@ -176,7 +176,7 @@ A cool, low-chroma neutral system carrying a single confident blue, with amber u
 
 ### Hierarchy
 - **Display** (500, fluid, 1.08, -0.045em): the hero headline only. 40px on mobile, exactly 72px at 1440px, growing to about 87px on a 1920×950 screen; capped by viewport height so tall copy never pushes the visual out.
-- **Hero lead / hero body / hero button**: the hero's supporting line, description and buttons scale on the same curve (22px / 16px / 15px at 1440px). Everywhere else on the site stays on the fixed ramp below.
+- **Hero lead / hero body / hero button**: the hero's supporting line, description and buttons scale on the same curve (22px / 16px / 15px at 1440px). Everywhere else, the fixed ramp below holds up to 1440px; past that every fixed size grows by var(--g) (size + size × --g, where --g = clamp(0px, (100vw − 1440px) / 3200, 0.3px)), so text is about 15% larger at 1920px and at most 30% larger.
 - **Headline** (500, 48px → 32px, 1.15, -0.04em): section headings, often split across two balanced lines.
 - **Title** (500, 28px, 1.2, -0.03em): product names, card and item titles (22–44px depending on card scale).
 - **Body** (400, 16px, 1.6): paragraphs at 44–52ch measure; lead paragraphs at 17–20px.

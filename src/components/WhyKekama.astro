@@ -51,13 +51,13 @@ const items = [
         items.map((it, i) => (
           <li class="why-item group border-t border-line pt-6 pb-12" data-reveal>
             <div class="flex items-center justify-between">
-              <span class="tnum text-[13px] font-semibold text-ink-3">{String(i + 1).padStart(2, '0')}</span>
+              <span class="tnum text-[length:calc(13px_+_13*var(--g))] font-semibold text-ink-3">{String(i + 1).padStart(2, '0')}</span>
               <span class="why-icon inline-grid h-11 w-11 place-items-center rounded-full text-ink shadow-[inset_0_0_0_1px_var(--color-line)]">
                 <Icon name={it.icon} size={20} />
               </span>
             </div>
-            <h3 class="mt-8 text-[22px] leading-tight font-medium tracking-[-0.03em]">{it.title}</h3>
-            <p class="mt-2.5 max-w-[36ch] text-[15px] text-ink-2">{it.body}</p>
+            <h3 class="mt-8 text-[length:calc(22px_+_22*var(--g))] leading-tight font-medium tracking-[-0.03em]">{it.title}</h3>
+            <p class="mt-2.5 max-w-[36ch] text-[length:calc(15px_+_15*var(--g))] text-ink-2">{it.body}</p>
           </li>
         ))
       }

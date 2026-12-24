@@ -34,7 +34,7 @@ const year = new Date().getFullYear();
     <div class="grid-12 gap-y-12">
       <div class="col-span-12 lg:col-span-4">
         <Logo />
-        <p class="mt-5 max-w-[40ch] text-[15px] text-ink-2">
+        <p class="mt-5 max-w-[40ch] text-[length:calc(15px_+_15*var(--g))] text-ink-2">
           Enterprise technology for Artificial Intelligence, Computer Vision, Conversational AI and Internet of Things.
           Established in {site.established}.
         </p>
@@ -79,12 +79,12 @@ const year = new Date().getFullYear();
         <ul class="mt-4 space-y-3">
           {
             contact.map((c) => (
-              <li class="flex items-start gap-3 text-[15px]">
+              <li class="flex items-start gap-3 text-[length:calc(15px_+_15*var(--g))]">
                 <span class="mt-0.5 inline-grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]">
                   <Icon name={c.icon} size={15} />
                 </span>
                 <span>
-                  <span class="block text-[12px] font-medium text-ink-3">{c.label}</span>
+                  <span class="block text-[length:calc(12px_+_12*var(--g))] font-medium text-ink-3">{c.label}</span>
                   {c.value ? (
                     c.href ? (
                       <a href={c.href} class="font-medium hover:text-primary">{c.value}</a>
@@ -106,7 +106,7 @@ const year = new Date().getFullYear();
       <p class="foot-mark">KEKAMA</p>
     </div>
 
-    <div class="flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-col gap-3 border-t border-line pt-6 text-[length:calc(13px_+_13*var(--g))] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
       <p>© {year} KEKAMA. All rights reserved.</p>
       <p>Look More, Know More.</p>
     </div>
@@ -118,7 +118,7 @@ const year = new Date().getFullYear();
     display: inline-flex;
     align-items: center;
     min-height: 36px;
-    font-size: 15px;
+    font-size: calc(15px + 15 * var(--g));
     font-weight: 500;
     color: var(--color-ink);
     transition: color 0.25s;

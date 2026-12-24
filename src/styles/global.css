@@ -38,6 +38,8 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-padding-top: 96px;
+    /* Text growth past 1440px: 0 below, ~0.15px per px of size at 1920, capped at 0.3 (2400px+). */
+    --g: clamp(0px, (100vw - 1440px) / 3200, 0.3px);
   }
   html.lenis,
   html.lenis body {
@@ -52,7 +54,7 @@
 
   body {
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: calc(16px + 16 * var(--g));
     line-height: 1.6;
     font-feature-settings: 'ss01' off;
     overflow-x: clip;
@@ -145,7 +147,7 @@
     letter-spacing: -0.03em;
   }
   .t-label {
-    font-size: 12px;
+    font-size: calc(12px + 12 * var(--g));
     font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0.01em;
@@ -164,7 +166,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 12px;
+    font-size: calc(12px + 12 * var(--g));
     font-weight: 600;
     letter-spacing: 0.02em;
     color: var(--color-ink-2);
@@ -194,7 +196,7 @@
     min-height: 48px;
     padding: 0 22px;
     border-radius: 999px;
-    font-size: 15px;
+    font-size: calc(15px + 15 * var(--g));
     font-weight: 600;
     letter-spacing: -0.01em;
     white-space: nowrap;
@@ -207,7 +209,7 @@
   .btn-sm {
     min-height: 44px;
     padding: 0 6px 0 18px;
-    font-size: 14px;
+    font-size: calc(14px + 14 * var(--g));
   }
   .btn-primary {
     background: var(--color-primary);
@@ -284,7 +286,7 @@
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    font-size: 15px;
+    font-size: calc(15px + 15 * var(--g));
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--color-ink);
@@ -321,7 +323,7 @@
     height: 30px;
     padding: 0 12px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: calc(13px + 13 * var(--g));
     font-weight: 500;
     letter-spacing: -0.005em;
     background: rgb(16 19 24 / 0.05);
@@ -357,7 +359,7 @@
     height: 24px;
     padding: 0 10px;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: calc(11px + 11 * var(--g));
     font-weight: 600;
     letter-spacing: 0.02em;
     background: rgb(255 255 255 / 0.9);
