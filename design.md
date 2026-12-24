@@ -23,7 +23,7 @@ colors:
 typography:
   display:
     fontFamily: "Manrope Variable, Manrope, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, min(0.9rem + 4.1vw, 8.6svh), 7rem)"
+    fontSize: "clamp(2.5rem, min(0.9rem + 4.1vw + 240 * var(--g), 11.5svh), 8rem)"
     fontWeight: 500
     lineHeight: 1.08
     letterSpacing: "-0.045em"
@@ -175,7 +175,7 @@ A cool, low-chroma neutral system carrying a single confident blue, with amber u
 **Character:** One geometric-humanist family across every role. Hierarchy comes from size and tracking, not from mixing faces; medium weight (500) keeps display type calm rather than shouting.
 
 ### Hierarchy
-- **Display** (500, fluid, 1.08, -0.045em): the hero headline only. 40px on mobile, exactly 72px at 1440px, growing to about 87px on a 1920×950 screen; capped by viewport height so tall copy never pushes the visual out.
+- **Display** (500, fluid, 1.08, -0.045em): the hero headline only. 40px on mobile, about 73px at 1440px; past 1440px it grows faster (+240 × --g), reaching about 109px on a 1920×950 screen and 124px at 1920×1080, capped at 128px and at 11.5svh so tall copy never pushes the visual out.
 - **Hero lead / hero body / hero button**: the hero's supporting line, description and buttons scale on the same curve (22px / 16px / 15px at 1440px). Everywhere else, the fixed ramp below holds up to 1440px; past that every fixed size grows by var(--g) (size + size × --g, where --g = clamp(0px, (100vw − 1440px) / 3200, 0.3px)), so text is about 15% larger at 1920px and at most 30% larger.
 - **Headline** (500, 48px → 32px, 1.15, -0.04em): section headings, often split across two balanced lines.
 - **Title** (500, 28px, 1.2, -0.03em): product names, card and item titles (22–44px depending on card scale).

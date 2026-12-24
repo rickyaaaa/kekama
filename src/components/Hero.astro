@@ -89,7 +89,8 @@ const headline = 'Look More, Know More.';
   }
   .hero-h1 {
     margin-top: clamp(24px, min(1.95vw, 3.1svh), 44px);
-    font-size: clamp(2.5rem, min(0.9rem + 4.1vw, 8.6svh), 7rem);
+    /* Same curve up to 1440px; past it --g adds extra growth (+36px at 1920). */
+    font-size: clamp(2.5rem, min(0.9rem + 4.1vw + 240 * var(--g), 11.5svh), 8rem);
   }
   .hero-sub {
     margin-top: clamp(18px, min(1.67vw, 2.7svh), 36px);
